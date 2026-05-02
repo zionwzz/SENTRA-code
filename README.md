@@ -6,7 +6,7 @@ SENTRA was designed with multimodal physiological data in mind, but the grouped-
 
 > **Important:** the current reference implementation is primarily a **self-supervised masked-latent prediction pipeline**. Labels are optional for training and are mainly used for **window-level metadata, stratified analysis, and graph visualization**.
 
-
+![Framework overview](assets/framework.png)
 
 ---
 
