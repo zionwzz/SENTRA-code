@@ -1,0 +1,88 @@
+# examples/run_config.yaml
+
+seed: 42
+output_dir: ./sentra_outputs
+experiment_name: demo_run
+teacher:
+  artifact_subdir: teachers
+  artifact_name: global_teacher_artifact.pt
+sensor_structure:
+  PPG:
+  - BVP
+  EDA:
+  - EDA
+  TEMP:
+  - TEMP
+  ACC:
+  - ACCx
+  - ACCy
+  - ACCz
+data_dir: ./SENTRA_input
+subject_glob: '*'
+subject_id_regex: null
+shared_channels:
+- name: BVP
+  sensor: PPG
+  hz: 64.0
+  file: BVP.npy
+- name: EDA
+  sensor: EDA
+  hz: 4.0
+  file: EDA.npy
+- name: TEMP
+  sensor: TEMP
+  hz: 4.0
+  file: TEMP.npy
+- name: ACCx
+  sensor: ACC
+  hz: 32.0
+  file: ACCx.npy
+- name: ACCy
+  sensor: ACC
+  hz: 32.0
+  file: ACCy.npy
+- name: ACCz
+  sensor: ACC
+  hz: 32.0
+  file: ACCz.npy
+shared_labels:
+- name: activity
+  hz: 4.0
+  aggregation: mode
+  file: activity.npy
+training:
+  batch_train: 32
+  batch_eval: 64
+  num_workers: 0
+  lr: 0.001
+  weight_decay: 0.0001
+  epochs: 20
+  patience: 5
+  grad_clip: 1.0
+  loss_cos_lambda: 1.0
+  device: auto
+model:
+  stem_dim: 32
+  emb_dim: 128
+  tcn_hidden: 64
+  tcn_levels: 4
+  target_dim: 64
+  graph_heads: 1
+  dropout: 0.1
+  freeze_teacher_projector: true
+  id_bias_scale: 0.1
+data:
+  window_sec: 30
+  stride_sec: 30
+  target_hz: 1.0
+  train_frac: 0.7
+  val_frac: 0.15
+  test_frac: 0.15
+  split_seed: 42
+split:
+  train_subject_ids: null
+  val_subject_ids: null
+  test_subject_ids: null
+optuna:
+  enabled: false
+  n_trials: 10

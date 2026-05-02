@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentra"
+version = "0.1.0"
+description = "SENTRA: A Self-Supervised Masked-Channel Attention Representation for Multimodal Physiological Sensor Data"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy",
+  "pyyaml",
+  "scipy",
+  "torch",
+  "matplotlib",
+  "imageio",
+]
+
+[project.optional-dependencies]
+optuna = ["optuna"]
+
+[project.scripts]
+sentra = "sentra.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
