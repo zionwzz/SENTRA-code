@@ -585,7 +585,7 @@ plot_heatmap(
 )
 ```
 
-
+![1](assets/1.png)
 
 
 
@@ -599,7 +599,7 @@ plot_heatmap(
 )
 ```
 
-
+![2](assets/2.png)
 
 Subject-specific Group version:
 
@@ -611,6 +611,7 @@ plot_heatmap(
     level = "group"
 )
 ```
+![3](assets/3.png)
 
 Subject-specific Channel version:
 
@@ -622,16 +623,12 @@ plot_heatmap(
     level = "channel"
 )
 ```
+![4](assets/4.png)
 
-
----
-
-### Plot a group/channel label difference heatmap for several subjects/one subject
-
-Pooled Channel version:
+### Plot a channel edge over time for one subject
 
 ```python
-from sentra.visuals import plot_label_difference_heatmap
+from sentra.visuals import plot_edge_over_time_channel
 
 plot_edge_over_time_channel(
     bundle,
@@ -641,24 +638,7 @@ plot_edge_over_time_channel(
 )
 ```
 
-
-
----
-
-### Plot a channel edge over time for one subject
-
-```python
-from sentra.visuals import plot_edge_over_time_channel
-
-plot_edge_over_time_channel(
-    bundle,
-    subject_id=2,
-    from_name="ACCx",
-    to_name="ACCy",
-)
-```
-
-
+![6](assets/6.png)
 
 ---
 
@@ -674,7 +654,7 @@ plot_edge_over_time_group(
     to_group="EOG",
 )
 ```
-
+![7](assets/7.png)
 ---
 
 ### Plot a dynamic edge map for one subject
@@ -689,6 +669,7 @@ plot_dynamic_edge_map(
     top_k=12,
 )
 ```
+![8](assets/8.png)
 
 ---
 
@@ -704,7 +685,7 @@ plot_dynamic_edge_map_subset(
     top_k=12,
 )
 ```
-
+![9](assets/9.png)
 ---
 
 ### Plot latent prediction error for artifact/anomaly/risk detection
@@ -719,7 +700,7 @@ plot_target_error_over_time(
     metric="mse",
 )
 ```
-
+![10](assets/10.png)
 ---
 
 ### Create network animation
