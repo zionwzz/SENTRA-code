@@ -1,5 +1,7 @@
 # SENTRA: A Self-Supervised Masked-Channel Attention Representation for Multimodal Physiological Sensor Data
 
+> **Naming note.** This implementation follows the BYOL/Data2Vec convention and uses **teacher** and **student** throughout the code and configs. The accompanying paper refers to these as the **target branch** (= teacher) and **online branch** (= student). The two namings are interchangeable; the code retains the BYOL-style names for continuity with prior implementations.
+
 SENTRA is a self-supervised framework for learning **cross-channel interaction structure** from windowed multivariate time series. Instead of reconstructing raw signals, SENTRA masks one channel at a time and predicts a **fixed teacher latent** for the masked channel from the remaining visible channels. The result is a model that is useful both as a representation learner and as a source of **interpretable sensor interaction graphs**.
 
 SENTRA was designed with multimodal physiological data in mind, but the grouped-sensor abstraction also fits other structured time-series settings such as wearables, ICU monitoring, EEG, industrial telemetry, smart environments, and other multi-sensor systems.
@@ -7,8 +9,6 @@ SENTRA was designed with multimodal physiological data in mind, but the grouped-
 > **Important:** the current reference implementation is primarily a **self-supervised masked-latent prediction pipeline**. Labels are optional for training and are mainly used for **window-level metadata, stratified analysis, and graph visualization**.
 
 ![Framework overview](assets/SENTRA-min.png)
-
-Naming note. This implementation follows the BYOL/Data2Vec convention and uses teacher and student throughout the code and configs. The accompanying paper refers to these as the target branch (= teacher) and online branch (= student). The two namings are interchangeable; the code retains the BYOL-style names for continuity with prior implementations.
 
 ---
 
@@ -600,30 +600,6 @@ plot_heatmap(
 ```
 
 ![2](assets/2.png)
-
-Subject-specific Group version:
-
-```python
-plot_heatmap(
-    bundle,
-    subject_id = 6,
-    title = "Subject 6 group dependency heatmap ",
-    level = "group"
-)
-```
-![3](assets/3.png)
-
-Subject-specific Channel version:
-
-```python
-plot_heatmap(
-    bundle,
-    subject_id = 6,
-    title = "Subject 6 channel dependency heatmap ",
-    level = "channel"
-)
-```
-![4](assets/4.png)
 
 ### Plot a channel edge over time for one subject
 
