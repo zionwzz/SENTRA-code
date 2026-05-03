@@ -173,7 +173,7 @@ Given a subject/session and a target config, preprocessing will:
 
 ### Multi-session support
 
-If a subject has multiple runs or sessions, SENTRA now treats them as **separate preprocessing units**:
+If a subject has multiple runs or sessions, SENTRA treats them as **separate preprocessing units**:
 
 - windows are created **inside each session only**,
 - windows **never cross session boundaries**,
