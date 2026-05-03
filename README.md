@@ -635,23 +635,7 @@ plot_edge_over_time_group(
 ![7](assets/7.png)
 ---
 
-### Plot a dynamic edge map for one subject
-
-```python
-from sentra.visuals import plot_dynamic_edge_map
-
-plot_dynamic_edge_map(
-    bundle,
-    subject_id=0,
-    level="group",
-    top_k=8,
-)
-```
-![8](assets/8.png)
-
----
-
-### Plot subset dynamic edge map for one subject
+### Plot channel dynamic edge map for one subject
 
 ```python
 from sentra.visuals import plot_dynamic_edge_map
@@ -661,6 +645,22 @@ plot_dynamic_edge_map(
     subject_id=0,
     level="channel",
     top_k=20,
+)
+```
+![8](assets/8.png)
+
+---
+
+### Plot group dynamic edge map for one subject
+
+```python
+from sentra.visuals import plot_dynamic_edge_map
+
+plot_dynamic_edge_map(
+    bundle,
+    subject_id=0,
+    level="group",
+    top_k=8,
 )
 ```
 ![9](assets/9.png)
