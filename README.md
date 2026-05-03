@@ -8,6 +8,8 @@ SENTRA was designed with multimodal physiological data in mind, but the grouped-
 
 ![Framework overview](assets/SENTRA-min.png)
 
+Naming note. This implementation follows the BYOL/Data2Vec convention and uses teacher and student throughout the code and configs. The accompanying paper refers to these as the target branch (= teacher) and online branch (= student). The two namings are interchangeable; the code retains the BYOL-style names for continuity with prior implementations.
+
 ---
 
 # Installation
