@@ -639,6 +639,7 @@ plot_edge_over_time_group(
 )
 ```
 ![7](assets/7.png)
+
 ---
 
 ### Plot channel dynamic edge map for one subject
@@ -670,6 +671,7 @@ plot_dynamic_edge_map(
 )
 ```
 ![9](assets/9.png)
+
 ---
 
 ### Plot latent prediction error for artifact/anomaly/risk detection
