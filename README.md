@@ -99,8 +99,6 @@ This is a **conceptual** comparison, not an empirical leaderboard. Many related 
 | Channel-independent transformers | [PatchTST] | Forecasting or pretraining on per-channel patches | Strong multivariate forecasting baseline; efficient long context modeling | SENTRA explicitly models **cross-channel interactions** and exports **interaction graphs**, whereas channel-independence reduces entanglement by design. |
 | Learned graph forecasting models | [MTGNN] | Forecast future values using learned variable graphs | Strong for multivariate forecasting with learned dependency graphs | SENTRA focuses on **masked-channel latent prediction** and post hoc interpretability for grouped sensor systems, not only forecasting. |
 
-### Practical takeaway
-
 If you want a strong time-series backbone for general classification or forecasting, methods like TS2Vec, Ti-MAE, SimMTM, PatchTST, and MTGNN are natural comparison points. SENTRA is most differentiated when you care about **group-aware structure**, **masked-sensor reasoning**, and **exportable interaction graphs**.
 
 ---
