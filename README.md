@@ -12,6 +12,12 @@ SENTRA was designed with multimodal physiological data in mind, but the grouped-
 
 ---
 
+## Reproducibility note
+
+This repository includes an **interactive notebook**. The notebook under `examples/SENTRA_Application.ipynb` is useful for walkthroughs and paper-style analysis.
+
+---
+
 # Installation
 
 Use the anonymous supplementary code bundle:
