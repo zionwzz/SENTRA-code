@@ -577,9 +577,9 @@ print("label_names:", bundle["label_names"])
 
 ---
 
-### Plot a group/channel heatmap for several subjects/one subject
+### Plot a group/channel heatmap for one subject
 
-Pooled Channel version:
+Channel version:
 
 ```python
 from sentra.visuals import plot_heatmap
@@ -595,7 +595,7 @@ plot_heatmap(
 
 
 
-Pooled Group version:
+Group version:
 
 ```python
 from sentra.visuals import plot_heatmap
