@@ -580,7 +580,7 @@ from sentra.visuals import plot_heatmap
 
 plot_heatmap(
     bundle,
-    title = "Pooled channel dependency heatmap ",
+    title = "Stevenson Subject 0 Mean channel dependency heatmap ",
     level = "channel"
 )
 ```
@@ -592,9 +592,11 @@ plot_heatmap(
 Pooled Group version:
 
 ```python
+from sentra.visuals import plot_heatmap
+
 plot_heatmap(
     bundle,
-    title = "Pooled group dependency heatmap ",
+    title = "Stevenson Subject 0 Mean group dependency heatmap",
     level = "group"
 )
 ```
@@ -608,9 +610,9 @@ from sentra.visuals import plot_edge_over_time_channel
 
 plot_edge_over_time_channel(
     bundle,
-    subject_id=57,
-    from_name="SAO2",
-    to_name="ECG",
+    subject_id=0,
+    from_name="Fp2",
+    to_name="Fz",
 )
 ```
 
@@ -625,9 +627,9 @@ from sentra.visuals import plot_edge_over_time_group
 
 plot_edge_over_time_group(
     bundle,
-    subject_id=5,
-    from_group="EMG",
-    to_group="EOG",
+    subject_id=0,
+    from_group="Right_Parasagittal_Chain",
+    to_group="Midline_Chain",
 )
 ```
 ![7](assets/7.png)
@@ -640,9 +642,9 @@ from sentra.visuals import plot_dynamic_edge_map
 
 plot_dynamic_edge_map(
     bundle,
-    subject_id=37,
+    subject_id=0,
     level="group",
-    top_k=12,
+    top_k=8,
 )
 ```
 ![8](assets/8.png)
@@ -652,13 +654,13 @@ plot_dynamic_edge_map(
 ### Plot subset dynamic edge map for one subject
 
 ```python
-from sentra.visuals import plot_dynamic_edge_map_subset
+from sentra.visuals import plot_dynamic_edge_map
 
-plot_dynamic_edge_map_subset(
+plot_dynamic_edge_map(
     bundle,
-    subject_id=37,
-    subset_names=["O2-M1","CZ-T4","T3-CZ","Fp1-O2","C4-M1","F4-M1"],
-    top_k=12,
+    subject_id=0,
+    level="channel",
+    top_k=20,
 )
 ```
 ![9](assets/9.png)
@@ -671,27 +673,12 @@ from sentra.visuals import plot_target_error_over_time
 
 plot_target_error_over_time(
     bundle,
-    subject_id=6,
-    target_name="ECG",
+    subject_id=0,
+    target_name="T3",
     metric="mse",
 )
 ```
 ![10](assets/10.png)
----
-
-### Create network animation
-
-```python
-from sentra.visuals import animate_group_network_over_time
-
-animate_group_network_over_time(
-    bundle,
-    subject_id=2,
-    top_k=12,
-    every=1,
-    out_mp4="group_network_subject_2.mp4",
-)
-```
 
 ---
 
