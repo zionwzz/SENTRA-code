@@ -48,7 +48,7 @@ Multichannel time-series data often have meaningful internal structure: channels
 
 SENTRA addresses this by learning to predict the latent representation of a **masked channel** from the remaining visible channels using a **group-aware temporal encoder** and an **interaction-only global attention block**. A frozen, group-specific teacher projector defines the target latent space. This creates a stable masked-channel objective that emphasizes cross-channel dependency learning rather than raw waveform reconstruction.
 
-The framework supports heterogeneous sampling rates, subject-level splits, cached preprocessing, and now both **single-run** and **multi-session / multi-run** subjects. During preprocessing, each session is harmonized independently, windows are created **within session boundaries only**, and sessions are concatenated afterward for downstream training. At evaluation time, SENTRA exports attention-derived interaction graphs together with aligned labels and metadata for post hoc interpretation.
+The framework supports heterogeneous sampling rates, subject-level splits, cached preprocessing, and both **single-run** and **multi-session / multi-run** subjects. During preprocessing, each session is harmonized independently, windows are created **within session boundaries only**, and sessions are concatenated afterward for downstream training. At evaluation time, SENTRA exports attention-derived interaction graphs together with aligned labels and metadata for post hoc interpretation.
 
 ---
 
